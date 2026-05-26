@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
-import { Flame, Clock, Ghost } from 'lucide-react';
+import { AlertTriangle, Flame, Clock, Ghost } from 'lucide-react';
 import PostCard from '../components/posts/PostCard';
 import { SkeletonCard } from '../components/ui/SkeletonCard';
 import { apiFetch } from '../lib/api';
@@ -9,6 +9,7 @@ import { apiFetch } from '../lib/api';
 export default function HomePage() {
   const [posts, setPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [sort, setSort] = useState<'latest' | 'popular'>('latest');
   const navigate = useNavigate();
   const { getToken, isSignedIn, isLoaded } = useAuth();
@@ -16,17 +17,29 @@ export default function HomePage() {
   useEffect(() => {
     if (!isLoaded) return;
     setLoading(true);
+    setError('');
     const loadPosts = async () => {
       try {
         const token = isSignedIn ? await getToken() : null;
         const res = await apiFetch(`/api/posts${sort === 'popular' ? '?sort=popular' : ''}`, {}, token);
         const data = await res.json();
+        if (!res.ok) {
+          setError(data?.error || `Backend returned ${res.status}.`);
+          setPosts([]);
+          return;
+        }
+
         if (Array.isArray(data)) {
           setPosts(data);
+        } else {
+          setError('Backend returned an unexpected posts response.');
+          setPosts([]);
         }
-        setLoading(false);
       } catch (err) {
         console.error(err);
+        setError(err instanceof Error ? err.message : 'Backend is not reachable.');
+        setPosts([]);
+      } finally {
         setLoading(false);
       }
     };
@@ -65,6 +78,12 @@ export default function HomePage() {
 
       {loading ? (
         Array(4).fill(0).map((_, i) => <SkeletonCard key={i} />)
+      ) : error ? (
+        <div className="py-20 text-center flex flex-col items-center gap-4 text-[#818384]">
+          <AlertTriangle size={64} className="text-orange-500 opacity-70" />
+          <p className="max-w-xl text-[#d7dadc]">{error}</p>
+          <p className="max-w-xl text-sm">Check the deployed backend URL, CORS frontend origin, and database health.</p>
+        </div>
       ) : posts.length > 0 ? (
         posts.map((p) => <PostCard key={p.id} post={p} />)
       ) : (
