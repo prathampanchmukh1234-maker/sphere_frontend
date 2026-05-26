@@ -42,13 +42,13 @@ export default function ProfilePage() {
   }, [username, isLoaded, isSignedIn, getToken]);
 
   if (loading) return <SkeletonProfile />;
-  if (!profile) return <div className="p-20 text-center text-[#818384]">Protocol Failure: Identity data unretrievable.</div>;
+  if (!profile) return <div className="px-4 py-20 text-center text-[#818384]">Protocol Failure: Identity data unretrievable.</div>;
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4">
-      <div className="bg-[#1a1a1b] border border-[#343536] rounded-md p-6 mb-8 shadow-xl">
-        <div className="flex items-center gap-6">
-          <div className="w-24 h-24 rounded-full bg-orange-600 border-4 border-[#0f0f10] overflow-hidden shrink-0">
+    <div className="max-w-4xl mx-auto py-5 sm:py-8 px-0 sm:px-4">
+      <div className="bg-[#1a1a1b] border border-[#343536] rounded-md p-4 sm:p-6 mb-6 sm:mb-8 shadow-xl">
+        <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-6 sm:text-left">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-orange-600 border-4 border-[#0f0f10] overflow-hidden shrink-0">
             <img
               src={profile.avatarUrl || fallbackAvatar}
               alt="Avatar"
@@ -61,9 +61,9 @@ export default function ProfilePage() {
               }}
             />
           </div>
-          <div className="space-y-1">
-            <h1 className="text-2xl font-bold">u/{profile.username}</h1>
-            <div className="flex items-center gap-4 text-xs text-[#818384] font-medium uppercase tracking-widest">
+          <div className="min-w-0 space-y-1">
+            <h1 className="break-words text-2xl font-bold">u/{profile.username}</h1>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#818384] font-medium uppercase tracking-widest sm:justify-start">
               <span>Sector Alpha</span>
               <span>•</span>
               <span>Joined {formatRelativeTime(profile.createdAt)}</span>
@@ -72,7 +72,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <div className="flex border-b border-[#343536] mb-6">
+      <div className="flex border-b border-[#343536] mb-6 overflow-x-auto no-scrollbar">
         <button 
           onClick={() => setActiveTab('posts')}
           className={cn(
@@ -104,14 +104,14 @@ export default function ProfilePage() {
           profile.comments?.length > 0 ? (
             profile.comments.map((c: any) => (
               <div key={c.id} className="bg-[#1a1a1b] border border-[#343536] rounded-md p-4 hover:border-[#818384] transition-colors">
-                <div className="flex items-center gap-2 text-[10px] text-[#818384] font-bold mb-2 uppercase tracking-tight">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-[#818384] font-bold mb-2 uppercase tracking-tight">
                   <MessageSquare size={12} className="text-orange-500" />
                   <span>Commented on </span>
-                  <Link to={`/post/${c.post.id}`} className="text-[#d7dadc] hover:underline truncate max-w-xs">{c.post.title}</Link>
+                  <Link to={`/post/${c.post.id}`} className="min-w-0 max-w-full truncate text-[#d7dadc] hover:underline sm:max-w-xs">{c.post.title}</Link>
                   <span>•</span>
                   <span>{formatRelativeTime(c.createdAt)}</span>
                 </div>
-                <p className="text-sm text-[#d7dadc] leading-relaxed">{c.content}</p>
+                <p className="break-words text-sm text-[#d7dadc] leading-relaxed">{c.content}</p>
               </div>
             ))
           ) : (

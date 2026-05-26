@@ -48,7 +48,7 @@ export default function HomePage() {
   }, [sort, isLoaded, isSignedIn, getToken]);
 
   return (
-    <div className="flex flex-col gap-3 py-4 max-w-4xl mx-auto w-full">
+    <div className="flex flex-col gap-3 py-3 sm:py-4 max-w-4xl mx-auto w-full">
       <div className="bg-[#1a1a1b] border border-[#343536] rounded p-2 flex gap-2 items-center mb-2 shadow-sm">
         <div className="w-8 h-8 rounded-full bg-[#272729] shrink-0 border border-[#343536]" />
         <input 
@@ -58,7 +58,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div className="flex items-center gap-4 py-1 mb-2 overflow-x-auto no-scrollbar">
+      <div className="flex items-center gap-3 sm:gap-4 py-1 mb-2 overflow-x-auto no-scrollbar">
         <span className="text-[10px] font-bold text-[#818384] uppercase tracking-tighter whitespace-nowrap">SORT BY:</span>
         <div className="flex gap-2">
           <button 

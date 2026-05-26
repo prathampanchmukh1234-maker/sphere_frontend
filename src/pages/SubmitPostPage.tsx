@@ -145,13 +145,13 @@ export default function SubmitPostPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto py-8 px-4">
-      <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#343536]">
-        <h1 className="text-xl font-bold">{isEditMode ? 'Edit post' : `Create a post in r/${slug}`}</h1>
+    <div className="max-w-3xl mx-auto py-5 sm:py-8 px-0 sm:px-4">
+      <div className="flex items-center justify-between mb-5 sm:mb-6 pb-4 border-b border-[#343536]">
+        <h1 className="min-w-0 break-words text-lg sm:text-xl font-bold">{isEditMode ? 'Edit post' : `Create a post in r/${slug}`}</h1>
       </div>
 
       <div className="bg-[#1a1a1b] border border-[#343536] rounded-md overflow-hidden shadow-xl">
-        <div className="flex border-b border-[#343536]">
+        <div className="flex border-b border-[#343536] overflow-x-auto no-scrollbar">
           {[
             { id: 'text', icon: FileText, label: 'Post' },
             { id: 'image', icon: ImageIcon, label: 'Images' },
@@ -161,7 +161,7 @@ export default function SubmitPostPage() {
               key={tab.id}
               onClick={() => setType(tab.id as any)}
               className={cn(
-                "flex-1 flex items-center justify-center gap-2 py-4 text-sm font-bold transition-colors border-b-2",
+                "min-w-24 flex-1 flex items-center justify-center gap-2 py-3 sm:py-4 text-sm font-bold transition-colors border-b-2",
                 type === tab.id ? "text-[#d7dadc] border-orange-600 bg-[#272729]" : "text-[#818384] border-transparent hover:bg-[#272729]"
               )}
             >
@@ -171,7 +171,7 @@ export default function SubmitPostPage() {
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-4">
+        <form onSubmit={handleSubmit} className="p-3 sm:p-4 space-y-4">
           <input
             type="text"
             placeholder="Title"
@@ -203,10 +203,10 @@ export default function SubmitPostPage() {
           )}
 
           {type === 'image' && (
-            <div className="border-2 border-dashed border-[#343536] rounded-md p-8 flex flex-col items-center justify-center hover:border-orange-600/50 transition-colors cursor-pointer relative">
+            <div className="border-2 border-dashed border-[#343536] rounded-md p-4 sm:p-8 flex flex-col items-center justify-center hover:border-orange-600/50 transition-colors cursor-pointer relative">
               {imagePreview ? (
                 <div className="relative w-full flex flex-col items-center">
-                  <img src={imagePreview} alt="Preview" className="max-h-[300px] object-contain rounded" />
+                  <img src={imagePreview} alt="Preview" className="max-h-[55vh] sm:max-h-[300px] object-contain rounded" />
                   <button 
                     type="button"
                     onClick={() => { setImageFile(null); setImagePreview(null); setExistingImageUrl(''); }}
@@ -225,7 +225,7 @@ export default function SubmitPostPage() {
             </div>
           )}
 
-          <div className="flex justify-end pt-4 gap-2">
+          <div className="flex flex-col-reverse justify-end pt-4 gap-2 sm:flex-row">
             <button 
               type="button"
               onClick={() => navigate(-1)}
@@ -236,7 +236,7 @@ export default function SubmitPostPage() {
             <button 
               type="submit"
               disabled={loading || !title.trim()}
-              className="px-8 py-2 rounded-full bg-orange-600 text-white text-sm font-bold hover:bg-orange-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(234,88,12,0.3)] flex items-center gap-2"
+              className="justify-center px-8 py-2 rounded-full bg-orange-600 text-white text-sm font-bold hover:bg-orange-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(234,88,12,0.3)] flex items-center gap-2"
             >
               {loading && <Loader2 className="animate-spin" size={16} />}
               {isEditMode ? 'Update' : 'Transmit'}

@@ -59,19 +59,19 @@ export default function CommunityPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="h-48 -mx-4 -mt-4 bg-[#272729] relative overflow-hidden">
+      <div className="h-56 sm:h-48 -mx-3 sm:-mx-4 -mt-3 sm:-mt-4 bg-[#272729] relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-        <div className="absolute bottom-4 left-4 flex items-end gap-4 px-4 lg:px-8">
-           <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full border-4 border-[#0f0f10] shadow-2xl shrink-0 bg-orange-600 flex items-center justify-center font-bold text-3xl">r/</div>
-           <div className="mb-2">
-             <h1 className="text-2xl lg:text-3xl font-bold text-white">r/{community.name}</h1>
+        <div className="absolute bottom-16 left-0 right-0 flex items-end gap-3 px-4 sm:bottom-4 sm:left-4 sm:right-auto sm:gap-4 lg:px-8">
+           <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-full border-4 border-[#0f0f10] shadow-2xl shrink-0 bg-orange-600 flex items-center justify-center font-bold text-2xl sm:text-3xl">r/</div>
+           <div className="mb-1 sm:mb-2 min-w-0">
+             <h1 className="truncate text-2xl lg:text-3xl font-bold text-white">r/{community.name}</h1>
              <p className="text-xs text-[#818384] font-medium tracking-wide uppercase">Sphere Sector {community.id.slice(0, 8)}</p>
            </div>
         </div>
-        <div className="absolute bottom-4 right-4 flex items-center gap-2 px-4 lg:px-8">
+        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-end gap-2 sm:left-auto lg:px-8">
            <button 
              onClick={() => navigate(`/r/${slug}/submit`)}
-             className="bg-white text-black font-bold py-1.5 px-6 rounded-full text-sm hover:bg-[#d7dadc] transition-all flex items-center gap-2"
+             className="bg-white text-black font-bold py-1.5 px-5 sm:px-6 rounded-full text-sm hover:bg-[#d7dadc] transition-all flex items-center gap-2"
            >
              <Plus size={16} /> Post
            </button>
@@ -81,12 +81,12 @@ export default function CommunityPage() {
         </div>
       </div>
       
-      <div className="max-w-4xl mx-auto w-full py-4 px-4 lg:px-0 flex flex-col gap-4">
+      <div className="max-w-4xl mx-auto w-full py-3 sm:py-4 px-0 lg:px-0 flex flex-col gap-4">
         <div className="bg-[#1a1a1b] border border-[#343536] rounded p-4 text-sm">
           <p className="text-[#d7dadc]">{community.description || 'Welcome to the planetary discourse hub of this sector.'}</p>
         </div>
 
-        <div className="flex items-center gap-4 py-1 mb-2 overflow-x-auto no-scrollbar border-b border-[#343536] pb-2">
+        <div className="flex items-center gap-3 sm:gap-4 py-1 mb-2 overflow-x-auto no-scrollbar border-b border-[#343536] pb-2">
           <span className="text-[10px] font-bold text-[#818384] uppercase tracking-tighter whitespace-nowrap">SECTOR FILTER:</span>
           <div className="flex gap-2">
             <button 

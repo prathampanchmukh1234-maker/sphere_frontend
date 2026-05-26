@@ -139,9 +139,9 @@ export default function PostCard({ post }: { post: any }) {
       <motion.div 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-[#1a1a1b] border border-[#343536] hover:border-[#818384] rounded-md flex overflow-hidden transition-colors"
+        className="bg-[#1a1a1b] border border-[#343536] hover:border-[#818384] rounded-md flex overflow-hidden transition-colors max-w-full"
       >
-      <div className="w-10 bg-[#0f0f10]/10 flex flex-col items-center py-2 gap-1 border-r border-[#343536] relative">
+      <div className="w-9 sm:w-10 shrink-0 bg-[#0f0f10]/10 flex flex-col items-center py-2 gap-1 border-r border-[#343536] relative">
         <button 
           onClick={() => handleVote(1)}
           className={cn("p-1 hover:bg-[#272729] rounded transition-colors", userVote === 1 ? "text-orange-500" : "text-[#818384]")}
@@ -172,12 +172,12 @@ export default function PostCard({ post }: { post: any }) {
         </AnimatePresence>
       </div>
 
-      <div className="flex-1 p-2 md:p-3 overflow-hidden">
-        <div className="flex items-center gap-1.5 text-xs text-[#818384] mb-2">
+      <div className="min-w-0 flex-1 p-2 md:p-3 overflow-hidden">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-[#818384] mb-2">
           {post.community && (
-            <Link to={`/r/${post.community.slug}`} className="font-bold text-[#d7dadc] hover:underline flex items-center gap-1">
-              <div className="w-4 h-4 rounded-full bg-orange-600" />
-              r/{post.community.name}
+            <Link to={`/r/${post.community.slug}`} className="font-bold text-[#d7dadc] hover:underline flex min-w-0 max-w-full items-center gap-1">
+              <div className="w-4 h-4 shrink-0 rounded-full bg-orange-600" />
+              <span className="truncate">r/{post.community.name}</span>
             </Link>
           )}
           <span>•</span>
@@ -187,7 +187,7 @@ export default function PostCard({ post }: { post: any }) {
         </div>
         
         <Link to={`/post/${post.id}`}>
-          <h2 className="text-base md:text-lg font-medium mb-3 text-[#d7dadc] leading-tight">{post.title}</h2>
+          <h2 className="break-words text-base md:text-lg font-medium mb-3 text-[#d7dadc] leading-tight">{post.title}</h2>
         </Link>
 
         {post.type === 'link' && outboundLink && (
@@ -204,22 +204,22 @@ export default function PostCard({ post }: { post: any }) {
 
         <Link to={`/post/${post.id}`}>
           {post.type === 'image' && post.imageUrl && (
-            <div className="mb-3 rounded overflow-hidden border border-[#343536] bg-[#0f0f10] max-h-[512px] flex items-center justify-center">
-              <img src={post.imageUrl} alt="Post" className="max-w-full max-h-full object-contain" referrerPolicy="no-referrer" />
+            <div className="mb-3 mx-auto flex w-fit max-w-full items-center justify-center overflow-hidden rounded border border-[#343536] bg-[#0f0f10]">
+              <img src={post.imageUrl} alt="Post" className="h-auto max-h-[70vh] max-w-full object-contain" referrerPolicy="no-referrer" />
             </div>
           )}
 
           {post.content && (
-            <p className="text-sm text-[#818384] line-clamp-3 mb-3 leading-relaxed">
+            <p className="break-words text-sm text-[#818384] line-clamp-3 mb-3 leading-relaxed">
               {post.content}
             </p>
           )}
         </Link>
 
-        <div className="flex items-center gap-2 md:gap-4 text-[#818384] text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-2 md:gap-4 text-[#818384] text-xs font-bold">
           <Link to={`/post/${post.id}`} className="flex items-center gap-1.5 p-2 hover:bg-[#272729] rounded transition-colors">
             <MessageSquare size={18} />
-            <span>{post.commentCount || 0} Comments</span>
+            <span className="whitespace-nowrap">{post.commentCount || 0} Comments</span>
           </Link>
           <button 
             onClick={handleShare}
@@ -297,7 +297,7 @@ export default function PostCard({ post }: { post: any }) {
                 className="flex items-center gap-1.5 p-2 hover:bg-[#272729] rounded transition-colors"
               >
                 <Pencil size={16} />
-                <span>Edit</span>
+                <span className="hidden sm:inline">Edit</span>
               </Link>
               <button
                 onClick={() => setShowDeleteConfirm(true)}
@@ -305,7 +305,7 @@ export default function PostCard({ post }: { post: any }) {
                 className="flex items-center gap-1.5 p-2 hover:bg-red-950/40 hover:text-red-300 rounded transition-colors disabled:opacity-50"
               >
                 {deleting ? <Loader2 className="animate-spin" size={16} /> : <Trash2 size={16} />}
-                <span>Delete</span>
+                <span className="hidden sm:inline">Delete</span>
               </button>
             </>
           )}

@@ -138,7 +138,7 @@ export default function PostDetailPage() {
     const fallbackAvatar = `https://api.dicebear.com/7.x/avataaars/svg?seed=${com.author.username}`;
 
     return (
-      <div key={com.id} className="flex gap-2">
+      <div key={com.id} className="flex min-w-0 gap-2">
         <div className="flex flex-col items-center">
           <div className="w-8 h-8 rounded-full bg-orange-600 shrink-0 border border-[#343536] overflow-hidden">
             <img
@@ -154,11 +154,11 @@ export default function PostDetailPage() {
           {replies.length > 0 && <div className="mt-2 w-px flex-1 bg-[#343536]" />}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 text-xs mb-1">
-            <Link to={`/profile/${com.author.username}`} className="font-bold text-[#d7dadc] hover:underline">u/{com.author.username}</Link>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs mb-1">
+            <Link to={`/profile/${com.author.username}`} className="min-w-0 max-w-full truncate font-bold text-[#d7dadc] hover:underline">u/{com.author.username}</Link>
             <span className="text-[#818384] tracking-tighter">• {formatRelativeTime(com.createdAt)}</span>
           </div>
-          <p className="text-sm text-[#d7dadc] mb-2 leading-relaxed whitespace-pre-wrap">{com.content}</p>
+          <p className="break-words text-sm text-[#d7dadc] mb-2 leading-relaxed whitespace-pre-wrap">{com.content}</p>
           <div className="flex items-center gap-3 text-[#818384] text-xs font-bold">
             <button
               onClick={() => handleCommentVote(com.id, 1)}
@@ -200,7 +200,7 @@ export default function PostDetailPage() {
                 placeholder="Write a reply..."
                 className="w-full bg-[#1a1a1b] border border-[#343536] rounded-md p-3 text-sm focus:outline-none focus:border-orange-600 min-h-[90px] transition-colors"
               />
-              <div className="mt-2 flex justify-end gap-2">
+              <div className="mt-2 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={() => setReplyingTo(null)}
@@ -232,13 +232,13 @@ export default function PostDetailPage() {
   };
 
   if (loading) return <div className="max-w-4xl mx-auto py-4"><SkeletonCard /></div>;
-  if (!post) return <div className="p-20 text-center text-[#818384]">Protocol failure: Post not found in sector {id}.</div>;
+  if (!post) return <div className="px-4 py-20 text-center text-[#818384]">Protocol failure: Post not found in sector {id}.</div>;
 
   return (
-    <div className="py-4 max-w-4xl mx-auto w-full">
+    <div className="py-3 sm:py-4 max-w-4xl mx-auto w-full">
       <PostCard post={post} />
       
-      <div className="mt-4 bg-[#1a1a1b] border border-[#343536] rounded p-4 shadow-sm">
+      <div className="mt-4 bg-[#1a1a1b] border border-[#343536] rounded p-3 sm:p-4 shadow-sm">
         {!userLoaded ? (
           <div className="h-32 bg-[#272729] rounded animate-pulse" />
         ) : user ? (
@@ -253,7 +253,7 @@ export default function PostDetailPage() {
               <button 
                 type="submit"
                 disabled={submitting || !commentText.trim()}
-                className="bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white font-bold py-1.5 px-6 rounded-full text-sm transition-all shadow-[0_0_15px_rgba(234,88,12,0.2)] flex items-center gap-2"
+                className="w-full justify-center bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white font-bold py-2 px-6 rounded-full text-sm transition-all shadow-[0_0_15px_rgba(234,88,12,0.2)] flex items-center gap-2 sm:w-auto sm:py-1.5"
               >
                 {submitting && <Loader2 className="animate-spin" size={16} />}
                 Comment

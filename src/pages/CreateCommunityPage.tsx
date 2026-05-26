@@ -71,14 +71,14 @@ export default function CreateCommunityPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto py-12 px-4 text-center">
-       <div className="w-20 h-20 bg-orange-600/10 rounded-full flex items-center justify-center mx-auto mb-6">
-         <Globe className="text-orange-600" size={40} />
+    <div className="max-w-2xl mx-auto py-8 sm:py-12 px-0 sm:px-4 text-center">
+       <div className="w-16 h-16 sm:w-20 sm:h-20 bg-orange-600/10 rounded-full flex items-center justify-center mx-auto mb-5 sm:mb-6">
+         <Globe className="text-orange-600" size={36} />
        </div>
-       <h1 className="text-3xl font-bold mb-2">Establish a Sector</h1>
+       <h1 className="text-2xl sm:text-3xl font-bold mb-2">Establish a Sector</h1>
        <p className="text-[#818384] mb-8">Define the rules of engagement and invite planetary explorers.</p>
 
-       <form onSubmit={handleSubmit} className="bg-[#1a1a1b] border border-[#343536] p-8 rounded-lg text-left space-y-6 shadow-2xl">
+       <form onSubmit={handleSubmit} className="bg-[#1a1a1b] border border-[#343536] p-4 sm:p-8 rounded-lg text-left space-y-6 shadow-2xl">
          <div className="space-y-2">
            <label className="text-xs font-bold text-[#818384] uppercase tracking-widest">Community Name</label>
            <div className="relative">
@@ -105,7 +105,7 @@ export default function CreateCommunityPage() {
            />
          </div>
 
-         <div className="flex justify-end pt-4 gap-2">
+         <div className="flex flex-col-reverse justify-end pt-4 gap-2 sm:flex-row">
             <button 
               type="button"
               onClick={() => navigate(-1)}
@@ -116,7 +116,7 @@ export default function CreateCommunityPage() {
             <button 
               type="submit"
               disabled={loading || !name.trim()}
-              className="px-8 py-2 rounded-full bg-orange-600 text-white text-sm font-bold hover:bg-orange-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(234,88,12,0.3)] flex items-center gap-2"
+              className="justify-center px-8 py-2 rounded-full bg-orange-600 text-white text-sm font-bold hover:bg-orange-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(234,88,12,0.3)] flex items-center gap-2"
             >
               {loading && <Loader2 className="animate-spin" size={16} />}
               Establish Sector

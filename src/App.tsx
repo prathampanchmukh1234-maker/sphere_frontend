@@ -108,8 +108,8 @@ function AppContent() {
     <div className="min-h-screen bg-[#0f0f10] text-[#d7dadc]">
       <Navbar />
       <Sidebar />
-      <main className="md:ml-64 pt-14 min-h-screen">
-        <div className="px-4 md:px-6">
+      <main className="md:ml-64 pt-28 sm:pt-14 min-h-screen">
+        <div className="w-full max-w-full px-3 sm:px-4 md:px-6">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/communities" element={<CommunitiesListPage />} />
